@@ -1,5 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+﻿import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { CatalogService } from './core/services/catalog.service';
 
 @Component({
   selector: 'app-root',
@@ -31,18 +32,8 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
     </div>
   `,
   styles: [`
-    .app-shell {
-      min-height: 100vh;
-      background: #0b1020;
-      color: #f8fafc;
-    }
-
-    .navbar {
-      background: #111827;
-      border-bottom: 1px solid #1f2937;
-      padding: 0 24px;
-    }
-
+    .app-shell { min-height: 100vh; background: #0b1020; color: #f8fafc; }
+    .navbar { background: #111827; border-bottom: 1px solid #1f2937; padding: 0 24px; }
     .nav-content {
       max-width: 1200px;
       margin: 0 auto;
@@ -52,20 +43,8 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
       justify-content: space-between;
       gap: 20px;
     }
-
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: #f59e0b;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
+    .brand { font-size: 1.35rem; font-weight: 800; color: #f59e0b; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
@@ -73,25 +52,9 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
       padding: 6px 8px;
       border-radius: 6px;
     }
-
-    .nav-links a.active,
-    .nav-links a:hover {
-      color: #ffffff;
-      background: #1e293b;
-    }
-
-    .user-menu {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .greeting {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-
+    .nav-links a.active, .nav-links a:hover { color: #ffffff; background: #1e293b; }
+    .user-menu { display: flex; align-items: center; gap: 12px; }
+    .greeting { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; }
     .btn-logout {
       background: #1e293b;
       color: #f8fafc;
@@ -100,21 +63,14 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
       border-radius: 6px;
       cursor: pointer;
     }
-
-    .btn-logout:hover {
-      background: #334155;
-    }
-
-    .main-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 32px 24px;
-    }
+    .btn-logout:hover { background: #334155; }
+    .main-container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
   `]
 })
 export class App {
   private readonly router = inject(Router);
-  readonly shelfCount = signal(0);
+  private readonly catalog = inject(CatalogService);
+  readonly shelfCount = this.catalog.shelfCount;
 
   logout(): void {
     void this.router.navigate(['/login']);
