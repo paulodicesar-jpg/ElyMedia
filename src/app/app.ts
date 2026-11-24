@@ -1,5 +1,6 @@
-﻿import { Component, inject } from '@angular/core';
+﻿import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from './core/services/auth.service';
 import { CatalogService } from './core/services/catalog.service';
 
 @Component({
@@ -20,8 +21,14 @@ import { CatalogService } from './core/services/catalog.service';
           </div>
 
           <div class="user-menu">
-            <a class="greeting" [routerLink]="['/perfil', 'paulo-cesar']">Olá, Paulo Cesar</a>
-            <button type="button" class="btn-logout" (click)="logout()">Sair</button>
+            <a class="greeting" [routerLink]="['/perfil', auth.currentUser().handle]">
+              {{ greetingText() }}
+            </a>
+            @if (auth.signedOut()) {
+              <a class="btn-logout" routerLink="/login">Entrar</a>
+            } @else {
+              <button type="button" class="btn-logout" (click)="logout()">Sair</button>
+            }
           </div>
         </div>
       </nav>
@@ -55,6 +62,7 @@ import { CatalogService } from './core/services/catalog.service';
     .nav-links a.active, .nav-links a:hover { color: #ffffff; background: #1e293b; }
     .user-menu { display: flex; align-items: center; gap: 12px; }
     .greeting { color: #e2e8f0; text-decoration: none; font-size: 0.9rem; }
+    .greeting:hover { color: #fbbf24; }
     .btn-logout {
       background: #1e293b;
       color: #f8fafc;
@@ -62,6 +70,8 @@ import { CatalogService } from './core/services/catalog.service';
       padding: 6px 12px;
       border-radius: 6px;
       cursor: pointer;
+      text-decoration: none;
+      font-size: 0.88rem;
     }
     .btn-logout:hover { background: #334155; }
     .main-container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
@@ -70,9 +80,15 @@ import { CatalogService } from './core/services/catalog.service';
 export class App {
   private readonly router = inject(Router);
   private readonly catalog = inject(CatalogService);
+  protected readonly auth = inject(AuthService);
+
   readonly shelfCount = this.catalog.shelfCount;
+  readonly greetingText = computed(() =>
+    this.auth.signedOut() ? 'Visitante' : `Olá, ${this.auth.currentUser().name}`
+  );
 
   logout(): void {
+    this.auth.logout();
     void this.router.navigate(['/login']);
   }
 }
