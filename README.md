@@ -1,59 +1,30 @@
-# Mediavault
+# ElyMedia
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplica??o web pessoal em **Angular** para organizar, avaliar e acompanhar a sua cole??o de **filmes, s?ries, livros e jogos**, com pesquisa em cat?logos externos e backup/restaura??o port?til em **JSON**.
 
-## Development server
+## Funcionalidades
 
-To start a local development server, run:
+- **Cat?logo e busca integrados:** pesquisa de filmes e s?ries via **TMDB**, jogos via **RAWG** e livros, com adi??o direta ? estante ou registo manual de itens.
+- **Minha Estante:** organiza??o por categoria, estado, favoritos, notas, cr?ticas pessoais, ordena??o e filtros r?pidos.
+- **Backup e restaura??o em JSON:** exporta??o da estante para ficheiro `.json` (`elymedia-backup-AAAA-MM-DD.json`) e importa??o com valida??o e fus?o de itens guardados.
+- **Experi?ncia individual:** foco no di?rio e na biblioteca pessoal do utilizador.
 
-```bash
-ng serve
+## Como correr localmente
+
+```powershell
+cd "C:\Users\Paulo Cesar\Desktop\mediavault"
+npm install
+npx ng serve --open
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+A aplica??o ficar? dispon?vel em `http://localhost:4200/`.
 
-## Code scaffolding
+## Build
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+```powershell
+# Desenvolvimento
+npx ng build --configuration development
 
-```bash
-ng generate component component-name
+# Produ??o
+npx ng build
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
