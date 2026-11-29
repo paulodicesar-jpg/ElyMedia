@@ -9,13 +9,6 @@ Aplicação web pessoal em **Angular** para organizar, avaliar e acompanhar a su
 - **Backup e restauração em JSON:** exportação da estante para ficheiro `.json` (`elymedia-backup-AAAA-MM-DD.json`) e importação com validação e fusão de itens guardados.
 - **Experiência individual:** foco no diário e na biblioteca pessoal do utilizador.
 
-## Capturas de ecrã
-
-Guarde as imagens em `docs/screenshots/` e descomente ou adicione os ficheiros quando quiser exibi-los aqui:
-
-- `docs/screenshots/shelf.png` ? Vista de **Minha Estante** com estatísticas, filtros, notas e resenhas.
-- `docs/screenshots/explore.png` ? Vista de **Explorar Catálogo**.
-
 ## Como correr localmente
 
 ```bash
