@@ -30,11 +30,14 @@ Aplicação web pessoal em **Angular** para organizar, avaliar e acompanhar a su
 ### Perfil
 ![Perfil](docs/screenshots/perfil_elymedia.png)
 
+## Pré-requisitos
+- Node.js compatível com a versão do Angular CLI configurada no projeto (ex.: v22.22.3+, v24.15.0+ ou v26.0.0+)
+- npm
+
 ## Como rodar localmente
 
 ```bash
-git clone https://github.com/paulodicesar-jpg/ElyMedia.git
+git clone [https://github.com/paulodicesar-jpg/ElyMedia.git](https://github.com/paulodicesar-jpg/ElyMedia.git)
 cd ElyMedia
 npm install
 npx ng serve --open
-```
