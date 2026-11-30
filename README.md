@@ -37,7 +37,7 @@ Aplicação web pessoal em **Angular** para organizar, avaliar e acompanhar a su
 ## Como rodar localmente
 
 ```bash
-git clone [https://github.com/paulodicesar-jpg/ElyMedia.git](https://github.com/paulodicesar-jpg/ElyMedia.git)
+git clone https://github.com/paulodicesar-jpg/ElyMedia.git
 cd ElyMedia
 npm install
 npx ng serve --open
