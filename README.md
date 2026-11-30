@@ -4,10 +4,17 @@ Aplicação web pessoal em **Angular** para organizar, avaliar e acompanhar a su
 
 ## Funcionalidades
 
-- **Catálogo e busca integrados:** pesquisa de filmes e séries via **TMDB**, jogos via **RAWG** e livros, com adição direta à estante ou registo manual de itens.
+- **Catálogo e busca integrados:** pesquisa de filmes e séries via **API externa gratuita de filmes (TMDB)**, jogos via **RAWG** e livros, com adição direta à estante ou registo manual de itens.
 - **Minha Estante:** organização por categoria, estado, favoritos, notas, críticas pessoais, ordenação e filtros rápidos.
 - **Backup e restauração em JSON:** exportação da estante para ficheiro `.json` (`elymedia-backup-AAAA-MM-DD.json`) e importação com validação e fusão de itens guardados.
 - **Experiência individual:** foco no diário e na biblioteca pessoal do utilizador.
+
+## Tecnologias e serviços utilizados
+
+- **Front-end:** Angular e TypeScript.
+- **Backend / Dados:** **Supabase** para persistência e gestão de dados da aplicação.
+- **E-mails:** **EmailJS** para envio de mensagens/notificações por e-mail diretamente do front-end.
+- **APIs externas:** integração com **API externa gratuita de filmes (TMDB)** e **RAWG** para consulta de catálogo.
 
 ## Capturas de ecrã
 
@@ -30,16 +37,3 @@ git clone [https://github.com/paulodicesar-jpg/ElyMedia.git](https://github.com/
 cd ElyMedia
 npm install
 npx ng serve --open
-```
-
-A aplicação ficará disponível em `http://localhost:4200/`.
-
-## Build
-
-```bash
-# Desenvolvimento
-npx ng build --configuration development
-
-# Produção
-npx ng build
-```
